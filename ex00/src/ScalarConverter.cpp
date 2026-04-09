@@ -6,7 +6,7 @@
 /*   By: bde-luce <bde-luce@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/30 14:33:49 by bde-luce          #+#    #+#             */
-/*   Updated: 2026/04/09 13:38:14 by bde-luce         ###   ########.fr       */
+/*   Updated: 2026/04/09 15:37:48 by bde-luce         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,8 @@ static bool	is_double(const std :: string& type_literal)
 	if (i >= type_literal.length() || type_literal[i] != '.')
 		return (false);
 	i++;
+	if (i >= type_literal.length())
+		return (true);
 	if (i >= type_literal.length() || !isdigit(type_literal[i]))
 		return (false);
 	while (i < type_literal.length() && isdigit(type_literal[i]))
@@ -102,6 +104,8 @@ static bool	is_float(const std :: string& type_literal)
 	if (i >= type_literal.length() || type_literal[i] != '.')
 		return (false);
 	i++;
+	if (i < type_literal.length() && type_literal[i] == 'f' && (i + 1) >= type_literal.length())
+		return (true);
 	if (i >= type_literal.length() || !isdigit(type_literal[i]))
 		return (false);
 	while (i < type_literal.length() && isdigit(type_literal[i]))
